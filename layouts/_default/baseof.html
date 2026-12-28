@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ if .IsHome }}{{ .Site.Title }}, AI research engineer in Tokyo{{ else }}{{ .Title }}, {{ .Site.Title }}{{ end }}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{ $about := "Ancalasenja is an AI research engineer in Tokyo. Projects in data-driven technology, software and games." }}
+<meta name="description" content="{{ with .Params.blurb }}{{ . }}{{ else }}{{ $about }}{{ end }}">
+<meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:description" content="{{ with .Params.blurb }}{{ . }}{{ else }}{{ $about }}{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{ with .Params.image }}{{ with $.Resources.GetMatch . }}<meta property="og:image" content="{{ .Permalink }}">
+<meta name="twitter:card" content="summary_large_image">{{ end }}{{ end }}
+<link rel="icon" type="image/svg+xml" href="{{ "icon.svg" | relURL }}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="{{ "site.css" | relURL }}">
+</head>
+<body class="{{ if .IsHome }}home{{ else }}inner{{ end }}">
+<header class="top">
+<a class="brand" href="{{ "/" | relURL }}">Ancalasenja</a>
+<nav><a href="{{ "projects/" | relURL }}">Projects</a><a href="{{ "about/" | relURL }}">About</a><a href="https://github.com/ancalasenja">GitHub</a></nav>
+</header>
+{{ block "main" . }}{{ end }}
+<footer class="foot">
+<p><a href="https://github.com/ancalasenja">GitHub</a>{{ with .Site.Params.instagram }}<a href="{{ . }}">Instagram</a>{{ end }}{{ with .Site.Params.threads }}<a href="{{ . }}">Threads</a>{{ end }}</p>
+</footer>
+</body>
+</html>

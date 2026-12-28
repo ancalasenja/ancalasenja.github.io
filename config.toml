@@ -4,6 +4,10 @@ theme = "hugo-theme-console"
 languageCode = "en-us"
 
 [params]
+  # Paste your full profile addresses here. Empty ones stay hidden.
+  instagram = ""
+  threads = ""
+
   # Cutting off the page title to two chars for mobile (console-demo -> co)
   titleCutting = true
 

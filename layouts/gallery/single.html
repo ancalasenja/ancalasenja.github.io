@@ -1,0 +1,10 @@
+{{ define "main" }}
+<main class="project">
+<h1>{{ .Title }}</h1>
+<p class="lead">{{ .Params.blurb }}</p>
+{{ partial "links.html" . }}
+{{ with .Params.image }}{{ with $.Resources.GetMatch . }}{{ $img := .Resize "1200x" }}<img class="wide" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $.Title }} screenshot">{{ end }}{{ end }}
+<div class="text">{{ .Content }}
+<p><a href="{{ "projects/" | relURL }}">See all projects</a></p></div>
+</main>
+{{ end }}

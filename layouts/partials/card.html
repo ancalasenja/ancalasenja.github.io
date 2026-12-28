@@ -1,0 +1,9 @@
+<article class="card">
+{{ $page := . }}
+{{ with .Params.image }}{{ with $page.Resources.GetMatch . }}{{ $img := .Resize "1000x" }}<a class="pic" href="{{ $page.RelPermalink }}"><img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $page.Title }} screenshot" loading="lazy"></a>{{ end }}{{ end }}
+<div>
+<h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+<p>{{ .Params.blurb }}</p>
+{{ partial "links.html" . }}
+</div>
+</article>

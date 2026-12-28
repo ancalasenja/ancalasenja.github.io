@@ -1,0 +1,7 @@
+{{ define "main" }}
+<main class="work">
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+{{ range sort .Data.Pages "Date" "desc" }}{{ partial "card.html" . }}{{ end }}
+</main>
+{{ end }}
