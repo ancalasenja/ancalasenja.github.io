@@ -4,8 +4,8 @@ date = "2026-12-28"
 title = "Described Badly"
 type = "gallery"
 blurb = "A music game where you guess the song from a terrible description, before the tape runs out."
-play = ""
-status = "Beta opening soon"
+play = "https://described-badly.pages.dev/"
+status = ""
 +++
 
 You read a funny, badly written description of a famous song and name it before time is up.
