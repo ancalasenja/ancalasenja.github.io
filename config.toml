@@ -5,7 +5,7 @@ languageCode = "en-us"
 
 [params]
   # Paste your full profile addresses here. Empty ones stay hidden.
-  instagram = ""
+  instagram = "https://www.instagram.com/ancalasenja/"
   threads = ""
 
   # Cutting off the page title to two chars for mobile (console-demo -> co)

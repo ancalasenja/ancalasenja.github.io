@@ -2,5 +2,6 @@
 <main class="text">
 <h1>{{ .Title }}</h1>
 {{ .Content }}
+{{ if eq .RelPermalink "/about/" }}{{ partial "social.html" . }}{{ end }}
 </main>
 {{ end }}

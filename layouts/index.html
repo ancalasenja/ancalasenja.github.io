@@ -1,16 +1,15 @@
 {{ define "main" }}
 <main>
 <section class="intro">
-<h1>Ancalasenja</h1>
+<h1>{{ partial "mark.html" . }}Ancalasenja</h1>
 <p>AI research engineer in Tokyo, building data-driven tools and the occasional game.</p>
 </section>
-<div class="hero">{{ partial "scene.html" . }}</div>
 <section class="work">
 <h2>Projects</h2>
 {{ with .Site.GetPage "/projects" }}{{ range sort .Data.Pages "Date" "desc" }}{{ partial "card.html" . }}{{ end }}{{ end }}
 </section>
 <section class="me">
-{{ with .Site.GetPage "/about" }}<h2>About</h2><div>{{ .Content }}</div>{{ end }}
+{{ with .Site.GetPage "/about" }}<h2>About</h2><div>{{ .Content }}{{ partial "social.html" . }}</div>{{ end }}
 </section>
 </main>
 {{ end }}
